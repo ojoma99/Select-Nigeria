@@ -26,9 +26,9 @@ export async function triggerNewsAggregation() {
 }
 
 export async function getLatestNews(limit: number = 20) {
-  return getNewsArticles(limit);
+  return Promise.resolve(getNewsArticles(limit));
 }
 
 export async function getSentimentData() {
-  return getMarketSentiment();
+  return Promise.resolve(getMarketSentiment());
 }

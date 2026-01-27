@@ -1,6 +1,4 @@
-"use server";
-
-import { db } from "./db";
+import { getDb } from "./db";
 import type { NewsArticle } from "./types";
 
 // Trusted Nigerian sources for credibility
@@ -219,32 +217,42 @@ Consider the overall tone and investment implications.`;
 
 // Save articles to database
 export async function saveNewsArticles(articles: NewsArticle[]): Promise<void> {
-  const insert = db.prepare(`
-    INSERT OR REPLACE INTO news_articles (
-      title, slug, source, source_url, published_at, description, 
-      content, investor_insight, sentiment, category, image_url
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
+  if (!db) {
+    // Database not available (e.g., in Vercel serverless)
+    console.warn("Database not available, skipping save");
+    return;
+  }
 
-  const insertMany = db.transaction((articles: NewsArticle[]) => {
-    for (const article of articles) {
-      insert.run(
-        article.title,
-        article.slug,
-        article.source,
-        article.source_url || null,
-        article.published_at,
-        article.description || null,
-        article.content || null,
-        article.investor_insight || null,
-        article.sentiment || null,
-        article.category || null,
-        article.image_url || null
-      );
-    }
-  });
+  try {
+    const insert = db.prepare(`
+      INSERT OR REPLACE INTO news_articles (
+        title, slug, source, source_url, published_at, description, 
+        content, investor_insight, sentiment, category, image_url
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
 
-  insertMany(articles);
+    const insertMany = db.transaction((articles: NewsArticle[]) => {
+      for (const article of articles) {
+        insert.run(
+          article.title,
+          article.slug,
+          article.source,
+          article.source_url || null,
+          article.published_at,
+          article.description || null,
+          article.content || null,
+          article.investor_insight || null,
+          article.sentiment || null,
+          article.category || null,
+          article.image_url || null
+        );
+      }
+    });
+
+    insertMany(articles);
+  } catch (error) {
+    console.error("Error saving articles to database:", error);
+  }
 }
 
 // Main aggregation function
@@ -308,32 +316,54 @@ function generateSlug(title: string): string {
 
 // Get articles from database
 export function getNewsArticles(limit: number = 50): NewsArticle[] {
-  const stmt = db.prepare(`
-    SELECT * FROM news_articles 
-    ORDER BY published_at DESC 
-    LIMIT ?
-  `);
+  const db = getDb();
+  if (!db) {
+    // Database not available, return empty array
+    return [];
+  }
 
-  return stmt.all(limit) as NewsArticle[];
+  try {
+    const stmt = db.prepare(`
+      SELECT * FROM news_articles 
+      ORDER BY published_at DESC 
+      LIMIT ?
+    `);
+
+    return stmt.all(limit) as NewsArticle[];
+  } catch (error) {
+    console.error("Error getting articles from database:", error);
+    return [];
+  }
 }
 
 // Check if aggregation is needed (last aggregation was more than 6 hours ago)
 export function shouldAggregate(): boolean {
-  const stmt = db.prepare(`
-    SELECT MAX(created_at) as last_aggregation 
-    FROM news_articles
-  `);
-  
-  const result = stmt.get() as { last_aggregation: string | null };
-  
-  if (!result.last_aggregation) {
-    return true; // No articles yet, need to aggregate
+  const db = getDb();
+  if (!db) {
+    // Database not available, always return true to allow aggregation attempts
+    return true;
   }
-  
-  const lastAggregation = new Date(result.last_aggregation);
-  const sixHoursAgo = new Date(Date.now() - 6 * 60 * 60 * 1000);
-  
-  return lastAggregation < sixHoursAgo;
+
+  try {
+    const stmt = db.prepare(`
+      SELECT MAX(created_at) as last_aggregation 
+      FROM news_articles
+    `);
+    
+    const result = stmt.get() as { last_aggregation: string | null };
+    
+    if (!result.last_aggregation) {
+      return true; // No articles yet, need to aggregate
+    }
+    
+    const lastAggregation = new Date(result.last_aggregation);
+    const sixHoursAgo = new Date(Date.now() - 6 * 60 * 60 * 1000);
+    
+    return lastAggregation < sixHoursAgo;
+  } catch (error) {
+    console.error("Error checking aggregation status:", error);
+    return true;
+  }
 }
 
 // Get market sentiment statistics
@@ -343,37 +373,58 @@ export function getMarketSentiment(): {
   negative: number;
   overall: "Positive" | "Neutral" | "Negative";
 } {
-  const stmt = db.prepare(`
-    SELECT 
-      COUNT(CASE WHEN sentiment = 'Positive' THEN 1 END) as positive,
-      COUNT(CASE WHEN sentiment = 'Neutral' THEN 1 END) as neutral,
-      COUNT(CASE WHEN sentiment = 'Negative' THEN 1 END) as negative
-    FROM news_articles
-    WHERE published_at >= datetime('now', '-7 days')
-  `);
-
-  const result = stmt.get() as {
-    positive: number;
-    neutral: number;
-    negative: number;
-  };
-
-  const { positive, neutral, negative } = result;
-  const total = positive + neutral + negative;
-
-  let overall: "Positive" | "Neutral" | "Negative" = "Neutral";
-  if (total > 0) {
-    const positiveRatio = positive / total;
-    const negativeRatio = negative / total;
-
-    if (positiveRatio > 0.4) overall = "Positive";
-    else if (negativeRatio > 0.4) overall = "Negative";
+  const db = getDb();
+  if (!db) {
+    // Database not available, return default neutral sentiment
+    return {
+      positive: 0,
+      neutral: 0,
+      negative: 0,
+      overall: "Neutral",
+    };
   }
 
-  return {
-    positive,
-    neutral,
-    negative,
-    overall,
-  };
+  try {
+    const stmt = db.prepare(`
+      SELECT 
+        COUNT(CASE WHEN sentiment = 'Positive' THEN 1 END) as positive,
+        COUNT(CASE WHEN sentiment = 'Neutral' THEN 1 END) as neutral,
+        COUNT(CASE WHEN sentiment = 'Negative' THEN 1 END) as negative
+      FROM news_articles
+      WHERE published_at >= datetime('now', '-7 days')
+    `);
+
+    const result = stmt.get() as {
+      positive: number;
+      neutral: number;
+      negative: number;
+    };
+
+    const { positive, neutral, negative } = result;
+    const total = positive + neutral + negative;
+
+    let overall: "Positive" | "Neutral" | "Negative" = "Neutral";
+    if (total > 0) {
+      const positiveRatio = positive / total;
+      const negativeRatio = negative / total;
+
+      if (positiveRatio > 0.4) overall = "Positive";
+      else if (negativeRatio > 0.4) overall = "Negative";
+    }
+
+    return {
+      positive,
+      neutral,
+      negative,
+      overall,
+    };
+  } catch (error) {
+    console.error("Error getting market sentiment:", error);
+    return {
+      positive: 0,
+      neutral: 0,
+      negative: 0,
+      overall: "Neutral",
+    };
+  }
 }
