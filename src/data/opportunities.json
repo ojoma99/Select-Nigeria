@@ -1,0 +1,82 @@
+[
+  {
+    "id": "opp-agri-001",
+    "sector": "Agriculture",
+    "title": "Integrated rice milling & aggregation network",
+    "location": "Kebbi / Niger",
+    "ticketUSD": "15M–35M",
+    "timeline": "Q2–Q4 2026",
+    "summary": "Build an integrated aggregation, storage, and milling platform to increase yield quality and reduce post-harvest loss.",
+    "tags": ["Value chain", "Export", "Food security"]
+  },
+  {
+    "id": "opp-agri-002",
+    "sector": "Agriculture",
+    "title": "Cold-chain logistics for fresh produce exports",
+    "location": "Lagos / Ogun",
+    "ticketUSD": "8M–20M",
+    "timeline": "Q2 2026",
+    "summary": "Develop packhouses, cold storage, and reefer transport to scale high-value horticulture exports.",
+    "tags": ["Cold chain", "Ports", "ESG"]
+  },
+  {
+    "id": "opp-tech-001",
+    "sector": "Tech",
+    "title": "SME productivity suite for formalisation and compliance",
+    "location": "Nationwide",
+    "ticketUSD": "2M–8M",
+    "timeline": "Rolling (2026)",
+    "summary": "A B2B SaaS platform supporting invoicing, payroll, tax filing, and credit scoring for SMEs.",
+    "tags": ["SaaS", "Fintech", "SME"]
+  },
+  {
+    "id": "opp-tech-002",
+    "sector": "Tech",
+    "title": "Digital identity & KYC infrastructure partnership",
+    "location": "Abuja / Lagos",
+    "ticketUSD": "5M–15M",
+    "timeline": "H2 2026",
+    "summary": "Partner to expand onboarding infrastructure and reduce fraud through interoperable verification services.",
+    "tags": ["Identity", "Security", "RegTech"]
+  },
+  {
+    "id": "opp-energy-001",
+    "sector": "Energy",
+    "title": "Industrial cluster embedded generation (gas + solar hybrid)",
+    "location": "Rivers / Delta",
+    "ticketUSD": "25M–60M",
+    "timeline": "Q3 2026",
+    "summary": "Reliable power for industrial customers with structured offtake and modern metering.",
+    "tags": ["Embedded power", "Hybrid", "Offtake"]
+  },
+  {
+    "id": "opp-energy-002",
+    "sector": "Energy",
+    "title": "Metering and grid-loss reduction programme",
+    "location": "Multiple states",
+    "ticketUSD": "10M–40M",
+    "timeline": "2026–2027",
+    "summary": "Scale smart metering, analytics, and collections systems to reduce ATC&C losses.",
+    "tags": ["Grid", "Metering", "Analytics"]
+  },
+  {
+    "id": "opp-infra-001",
+    "sector": "Infrastructure",
+    "title": "Inland dry port and logistics hub development",
+    "location": "Kaduna",
+    "ticketUSD": "30M–80M",
+    "timeline": "2026–2028",
+    "summary": "Develop an inland logistics hub to support trade, decongest ports, and improve cargo turnaround.",
+    "tags": ["Logistics", "Trade", "PPP"]
+  },
+  {
+    "id": "opp-infra-002",
+    "sector": "Infrastructure",
+    "title": "Affordable housing PPP with serviced plots",
+    "location": "FCT / Ogun",
+    "ticketUSD": "20M–70M",
+    "timeline": "2026–2029",
+    "summary": "Deliver affordable housing at scale via PPP models, serviced land, and local materials.",
+    "tags": ["Housing", "PPP", "Construction"]
+  }
+]
