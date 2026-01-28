@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-01-28",
+  "notes": "Figures below are sourced from the most recent public reports available at time of update. Units vary by sector (e.g., b/d for crude, Bcf for LNG, NGN value for agriculture).",
+  "sources": [
+    {
+      "name": "U.S. Energy Information Administration (EIA) — Country Analysis Brief: Nigeria (Last Updated Nov 18, 2025)",
+      "url": "https://www.eia.gov/international/content/analysis/countries_long/Nigeria/Nigeria-2025.pdf",
+      "accessed_at": "2026-01-28"
+    },
+    {
+      "name": "Intelpoint (citing Nigeria National Bureau of Statistics) — Agricultural exports in Q1 2025",
+      "url": "https://intelpoint.co/insights/cocoa-led-nigerias-agricultural-exports-by-value-in-q1-2025-with-over-%E2%82%A61-2b/",
+      "accessed_at": "2026-01-28"
+    }
+  ],
+  "exports": [
+    {
+      "id": "oil",
+      "name": "Crude Oil & Condensate",
+      "sector": "Oil",
+      "icon": "Fuel",
+      "signal": "High",
+      "market_potential": 92,
+      "period": "2024",
+      "volume": { "value": 1300000, "unit": "bpd" },
+      "top_destinations": [
+        { "country": "Spain", "value": 153000, "unit": "bpd" },
+        { "country": "France", "value": 128000, "unit": "bpd" },
+        { "country": "India", "value": 123000, "unit": "bpd" },
+        { "country": "Indonesia", "value": 95000, "unit": "bpd" }
+      ]
+    },
+    {
+      "id": "gas",
+      "name": "Liquefied Natural Gas (LNG)",
+      "sector": "Gas",
+      "icon": "Flame",
+      "signal": "Strong",
+      "market_potential": 82,
+      "period": "2024",
+      "volume": { "value": 650, "unit": "Bcf" },
+      "top_destinations": [
+        { "country": "Spain", "value": 77, "unit": "Bcf" },
+        { "country": "India", "value": 69, "unit": "Bcf" },
+        { "country": "China", "value": 67, "unit": "Bcf" },
+        { "country": "France", "value": 34, "unit": "Bcf" }
+      ]
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture (Cocoa, Cashew, Sesame)",
+      "sector": "Agriculture",
+      "icon": "Leaf",
+      "signal": "Growing",
+      "market_potential": 78,
+      "period": "Q1 2025",
+      "volume": { "value": 1700000000000, "unit": "NGN", "type": "export_value" },
+      "top_destinations": [
+        { "country": "Netherlands", "note": "Major cocoa buyer (by value)" },
+        { "country": "Belgium", "note": "Major cocoa buyer (by value)" },
+        { "country": "India", "note": "Major cashew buyer (by value)" },
+        { "country": "Vietnam", "note": "Major cashew buyer (by value)" }
+      ],
+      "highlights": [
+        { "product": "Cocoa (beans & derivatives)", "value": 1230000000000, "unit": "NGN" },
+        { "product": "Cashew nuts", "value": 157630000000, "unit": "NGN" },
+        { "product": "Sesame seeds", "value": 128180000000, "unit": "NGN" }
+      ]
+    }
+  ]
+}
+

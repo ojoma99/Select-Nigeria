@@ -1,5 +1,5 @@
-// Database initialization - only works in environments that support native modules
-// Vercel serverless functions don't support better-sqlite3, so we make it optional
+// Database initialization - only works in environments that support native modules.
+// Some deployment targets don't support native SQLite modules, so keep this optional.
 let db: any = null;
 let dbInitialized = false;
 
@@ -11,8 +11,8 @@ function initDatabase() {
   
   dbInitialized = true;
 
-  // Only try to initialize database if we're not in a serverless environment
-  if (process.env.VERCEL === "1" || typeof window !== "undefined") {
+  // Never initialize the DB in the browser.
+  if (typeof window !== "undefined") {
     return null;
   }
 
@@ -74,8 +74,8 @@ function initDatabase() {
 
     return db;
   } catch (error) {
-    // Database not available (e.g., in Vercel serverless environment)
-    // Silently fail - this is expected in serverless environments
+    // Database not available (e.g., native module unavailable).
+    // Silently fail - callers should handle null.
     return null;
   }
 }

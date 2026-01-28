@@ -218,7 +218,7 @@ Consider the overall tone and investment implications.`;
 // Save articles to database
 export async function saveNewsArticles(articles: NewsArticle[]): Promise<void> {
   if (!db) {
-    // Database not available (e.g., in Vercel serverless)
+    // Database not available in this runtime.
     console.warn("Database not available, skipping save");
     return;
   }
